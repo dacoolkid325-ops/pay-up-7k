@@ -1,10 +1,20 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>7K — Group Chat</title>
     <script src="https://cdn.tailwindcss.com"></script>
-<!-- ... existing code ... -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
                     colors: {
                         accent: '#007AFF',
                         accentHover: '#0062CC',
@@ -13,6 +23,11 @@
             }
         }
     </script>
+    <style>
+        .smooth-reveal {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+    </style>
 </head>
 <body class="bg-[#F5F5F7] dark:bg-[#000000] text-[#1D1D1F] dark:text-[#F5F5F7] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-accent selection:text-white">
 
@@ -116,9 +131,9 @@
 
     <script>
         // ============================================================
-        // CHANGE THIS GOOGLE FORM URL TO YOUR OWN FORM LINK
+        // REDIRECT FORM URL (Tally Form)
         // ============================================================
-        const GOOGLE_FORM_URL = "https://forms.gle/your-form-link";
+        const GOOGLE_FORM_URL = "https://tally.so/r/QoAk2Y";
 
         const RICKROLL_VIDEO_ID = "dQw4w9WgXcQ";
         const RICKROLL_EMBED_URL = `https://www.youtube.com/embed/${RICKROLL_VIDEO_ID}?autoplay=1&rel=0`;
@@ -149,7 +164,7 @@
                 } else {
                     clearInterval(countdownInterval);
                     countdownText.textContent = "Redirecting...";
-                    window.location.href = "https://tally.so/r/QoAk2Y";
+                    window.location.href = GOOGLE_FORM_URL;
                 }
             }, 1000);
         }
